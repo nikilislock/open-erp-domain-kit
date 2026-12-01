@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ERP event batch v0.1",
+  "description": "Events in posting order. Identifiers and quantities refer only to this batch.",
+  "type": "object",
+  "required": [
+    "version",
+    "events"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "0.1"
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/purchase.place"
+          },
+          {
+            "$ref": "#/$defs/stock.receive"
+          },
+          {
+            "$ref": "#/$defs/stock.transfer"
+          },
+          {
+            "$ref": "#/$defs/maintenance.open"
+          },
+          {
+            "$ref": "#/$defs/maintenance.start"
+          },
+          {
+            "$ref": "#/$defs/maintenance.consume"
+          },
+          {
+            "$ref": "#/$defs/maintenance.close"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "units": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "purchase.place": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "purchase.place"
+        },
+        "order": {
+          "$ref": "#/$defs/id"
+        },
+        "sku": {
+          "$ref": "#/$defs/id"
+        },
+        "units": {
+          "$ref": "#/$defs/units"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "order",
+        "sku",
+        "units"
+      ],
+      "additionalProperties": false
+    },
+    "stock.receive": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "stock.receive"
+        },
+        "order": {
+          "$ref": "#/$defs/id"
+        },
+        "location": {
+          "$ref": "#/$defs/id"
+        },
+        "units": {
+          "$ref": "#/$defs/units"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "order",
+        "location",
+        "units"
+      ],
+      "additionalProperties": false
+    },
+    "stock.transfer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "stock.transfer"
+        },
+        "sku": {
+          "$ref": "#/$defs/id"
+        },
+        "source": {
+          "$ref": "#/$defs/id"
+        },
+        "destination": {
+          "$ref": "#/$defs/id"
+        },
+        "units": {
+          "$ref": "#/$defs/units"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "sku",
+        "source",
+        "destination",
+        "units"
+      ],
+      "additionalProperties": false
+    },
+    "maintenance.open": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "maintenance.open"
+        },
+        "job": {
+          "$ref": "#/$defs/id"
+        },
+        "asset": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "job",
+        "asset"
+      ],
+      "additionalProperties": false
+    },
+    "maintenance.start": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "maintenance.start"
+        },
+        "job": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "job"
+      ],
+      "additionalProperties": false
+    },
+    "maintenance.consume": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "maintenance.consume"
+        },
+        "job": {
+          "$ref": "#/$defs/id"
+        },
+        "sku": {
+          "$ref": "#/$defs/id"
+        },
+        "location": {
+          "$ref": "#/$defs/id"
+        },
+        "units": {
+          "$ref": "#/$defs/units"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "job",
+        "sku",
+        "location",
+        "units"
+      ],
+      "additionalProperties": false
+    },
+    "maintenance.close": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "const": "maintenance.close"
+        },
+        "job": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "job"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

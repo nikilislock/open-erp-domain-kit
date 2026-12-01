@@ -1,0 +1,13 @@
+{
+  "version": "0.1",
+  "events": [
+    {"id": "E1", "type": "purchase.place", "order": "PO-7", "sku": "WHEEL", "units": 10},
+    {"id": "E2", "type": "stock.receive", "order": "PO-7", "location": "STORE", "units": 6},
+    {"id": "E3", "type": "stock.receive", "order": "PO-7", "location": "STORE", "units": 4},
+    {"id": "E4", "type": "stock.transfer", "sku": "WHEEL", "source": "STORE", "destination": "BENCH", "units": 3},
+    {"id": "E5", "type": "maintenance.open", "job": "JOB-5", "asset": "CART-1"},
+    {"id": "E6", "type": "maintenance.start", "job": "JOB-5"},
+    {"id": "E7", "type": "maintenance.consume", "job": "JOB-5", "sku": "WHEEL", "location": "BENCH", "units": 2},
+    {"id": "E8", "type": "maintenance.close", "job": "JOB-5"}
+  ]
+}
